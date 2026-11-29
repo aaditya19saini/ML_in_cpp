@@ -13,6 +13,16 @@
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "g++: debug build active file",
+            "type": "shell",
+            "command": "g++ -std=c++23 -Wall -Wextra -g -O0 -fsanitize=address,undefined \"${file}\" -o \"/tmp/${fileBasenameNoExtension}-debug\"",
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": "build"
         }
     ]
 }

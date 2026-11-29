@@ -29,9 +29,9 @@ double getcovarinace(vector<double>valueA,vector<double>valueB){
 
 }
 
-vector<double> getcoeff(const vector<vector<double>> &dataset){
+// vector<double> getcoeff(const vector<vector<double>> &dataset){
 
-}
+// }
 int main(){
     return 0;
 }
