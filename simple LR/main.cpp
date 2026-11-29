@@ -2,13 +2,13 @@
 #include<vector>
 #include<cmath>
 using namespace std;
-
+//MEAN
 double getMean(vector<double>value){
     double sum=0;
     for (auto value:value){
         sum+=value; }
 return sum/value.size();}
-
+//VARIANCE 
 double getvariance(vector<double>value){
     double mean=getMean(value);
     double variance=0;
@@ -18,6 +18,7 @@ double getvariance(vector<double>value){
     return variance;
 
 }
+//COVARIANCE
 double getcovarinace(vector<double>valueA,vector<double>valueB){
     double meanA=getMean(valueA);
     double meanB=getMean(valueB);
