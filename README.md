@@ -138,4 +138,4 @@ When adding an algorithm, keep its first version easy to inspect:
 
 ## License
 
-No license has been added yet.
+This project is licensed under the [MIT License](LICENSE).
