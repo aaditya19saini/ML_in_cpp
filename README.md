@@ -1,58 +1,141 @@
-# Simple Linear Regression in C++
+# Machine Learning from Scratch in C++
 
-A from-scratch implementation of Ordinary Least Squares (OLS) Simple Linear Regression in C++ using only the standard library (`<iostream>`, `<vector>`, `<cmath>`).
+Implementations of machine-learning algorithms built from first principles in C++.
 
-## Overview
+The goal of this project is to make the mathematics and the code visible: every model is written step by step, using the standard library instead of hiding the important parts behind a machine-learning framework.
 
-Given a dataset of `(x, y)` pairs, the program fits a line of the form:
+This is a learning-focused codebase, not a production ML library. The implementations are intentionally small, readable, and easy to experiment with.
+
+## What this project is about
+
+Each algorithm in this repository is developed around three questions:
+
+1. What is the mathematical idea behind the model?
+2. How does that idea translate into C++?
+3. How can we verify that the implementation is behaving correctly?
+
+The project will grow one algorithm at a time. Along the way, it will cover model fitting, prediction, evaluation, data handling, and the practical details that are often hidden by high-level libraries.
+
+## Current status
+
+| Component | Status | Description |
+| --- | --- | --- |
+| Simple linear regression | Available | Ordinary Least Squares fitting, prediction, and Mean Squared Error evaluation |
+| Regression trees | In progress | Source scaffold is present; the tree implementation is being built next |
+| Shared data/model utilities | Planned | Small reusable building blocks without introducing a framework |
+| Tests and example datasets | Planned | Checks for formulas, edge cases, and model behaviour |
+
+## Repository structure
 
 ```text
-y = b0 + b1 * x
+.
+├── simple LR/
+│   ├── main.cpp       # Simple linear regression implementation and example
+│   └── main           # Existing compiled executable
+├── Regression Trees/
+│   └── main.cpp       # Regression-tree implementation in progress
+└── README.md
 ```
 
-where `b0` is the intercept and `b1` is the slope.
+The folders are currently self-contained so that each algorithm can be read and compiled independently. As the project grows, common code may be separated into small headers and source files where that makes the implementations clearer.
 
-## Project Structure
+## Requirements
 
-- [`main.cpp`](main.cpp) — Core math utilities, coefficient estimators, prediction, evaluation, and example `main()` entry point.
-- `main` — Precompiled executable binary.
+- A C++ compiler with C++11 support or newer
+- The C++ standard library
+- A terminal
 
-## Implementation Details
+No external machine-learning libraries are required.
 
-[`main.cpp`](main.cpp) defines the following functions:
+## Build and run
 
-| Function | Description |
-| --- | --- |
-| `getMean(vector<double> value)` | Computes the arithmetic mean of a vector. |
-| `getvariance(vector<double> value)` | Computes the sum of squared deviations $\sum (x_i - \bar{x})^2$. |
-| `getcovarinace(vector<double> valueA, vector<double> valueB)` | Computes the sum of cross-deviations $\sum (x_i - \bar{x})(y_i - \bar{y})$. |
-| `getcoeff(const vector<vector<double>> &dataset)` | Computes `{b0, b1}` using `getcovarinace(xs, ys) / getvariance(xs)` and $b_0 = \bar{y} - b_1 \bar{x}$. |
-| `agetcoeff(const vector<vector<double>> &dataset)` | Alternative slope formula computing $b_1 = \frac{\sum x_i (y_i - \bar{y})}{\sum x_i (x_i - \bar{x})}$ and $b_0 = \bar{y} - b_1 \bar{x}$. |
-| `predict(double x, vector<double> coeff)` | Returns `x * coeff[1] + coeff[0]`. |
-| `eval(const vector<vector<double>> &dataset, vector<double> coeff)` | Computes Mean Squared Error (MSE): $\frac{1}{n}\sum (y_i - \hat{y}_i)^2$. |
-
-## Build & Run
-
-Compile with any C++11 (or newer) compiler:
+From the repository root, compile the simple linear regression example:
 
 ```bash
-g++ -std=c++17 -O2 main.cpp -o main
-./main
+mkdir -p build
+g++ -std=c++17 -Wall -Wextra -pedantic \
+    "simple LR/main.cpp" \
+    -o build/simple_linear_regression
+
+./build/simple_linear_regression
 ```
 
-### Sample Dataset & Output
+The `build/` directory is only for locally generated executables. The same pattern can be used for each upcoming algorithm:
 
-`main()` runs on the hardcoded `trainSet`:
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic \
+    "Regression Trees/main.cpp" \
+    -o build/regression_trees
+```
+
+## Simple linear regression
+
+The first implementation fits a line to a dataset of `(x, y)` pairs:
 
 ```text
-(1, 1), (2, 3), (4, 3), (3, 2), (5, 5)
+y = b0 + b1x
 ```
 
-Running `./main` outputs:
+where:
+
+- `b0` is the intercept
+- `b1` is the slope
+
+For the sample dataset, the coefficients are calculated using the Ordinary Least Squares formulas:
 
 ```text
-coefficents = {0.4, 0.8}
-22.72
+b1 = sum((x - mean(x)) * (y - mean(y))) / sum((x - mean(x))^2)
+b0 = mean(y) - b1 * mean(x)
 ```
 
-> **Note:** In [`main.cpp`](main.cpp), `eval(trainSet, predictions)` passes `predictions` instead of `coefficents` as the second argument (`eval` expects `{b0, b1}`), which produces `22.72`.
+The implementation also includes a prediction function and Mean Squared Error evaluation:
+
+```text
+MSE = (1 / n) * sum((y - prediction)^2)
+```
+
+Relevant source: [`simple LR/main.cpp`](<simple LR/main.cpp>)
+
+### Current implementation notes
+
+The linear-regression code is an early implementation and is being refined. In particular, the sample `main()` currently passes the prediction vector to `eval()`, while `eval()` expects the fitted coefficient vector. As a result, the printed error value should not yet be treated as a reliable model metric. Correct evaluation and input validation are part of the upcoming cleanup.
+
+## Development roadmap
+
+The planned progression is:
+
+- [x] Implement the basic mean, variance, covariance, fitting, prediction, and error calculations
+- [ ] Clean up the linear-regression API and naming
+- [ ] Add validation for empty data, malformed rows, mismatched lengths, and zero variance
+- [ ] Correct and test regression metrics
+- [ ] Implement regression trees from first principles
+- [ ] Add split selection, leaf prediction, and stopping conditions
+- [ ] Introduce small reusable data structures where they improve clarity
+- [ ] Add focused tests and hand-checkable example datasets
+- [ ] Add more supervised-learning algorithms
+- [ ] Document the mathematics and trade-offs behind each implementation
+
+The roadmap is deliberately incremental: correctness and understanding come before abstraction or feature count.
+
+## Project principles
+
+- **From scratch:** implement the core algorithm instead of calling a ready-made ML model.
+- **Readable mathematics:** keep the connection between formulas and code easy to follow.
+- **Small dependencies:** use the standard library unless an external dependency is genuinely necessary.
+- **Visible limitations:** document incomplete implementations, assumptions, and known issues.
+- **Verify as we go:** use simple datasets, assertions, and tests to check each model.
+
+## Adding a new algorithm
+
+When adding an algorithm, keep its first version easy to inspect:
+
+1. Create a clearly named directory.
+2. Start with a small, runnable example.
+3. Explain the model and its main equations.
+4. Separate fitting, prediction, and evaluation when the implementation becomes large enough to justify it.
+5. Add checks for the most important edge cases.
+6. Update the status table, repository structure, and roadmap in this README.
+
+## License
+
+No license has been added yet.
